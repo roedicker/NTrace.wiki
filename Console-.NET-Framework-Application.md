@@ -85,6 +85,7 @@ Executing this application will output the following to the console:
     2020-11-17 12:12:45 INF   +----------------------------------------------------------------------------------+
     2020-11-17 12:12:45 INF   This is the execution of the application
 
-You can find the entire example here: [Example-01.zip][example]
+You can find the entire example here: [Example-01][example-docs] | [Example-01.zip][example-raw] :floppy_disk:
 
-[example]: https://github.com/roedicker/NTrace/raw/develop/docs/Samples/Console%20Framework%20Application/Example-01.zip
+[example-docs]: https://github.com/roedicker/NTrace/tree/develop/docs/Samples/Console%20Framework%20Application/Example-01
+[example-raw]: https://github.com/roedicker/NTrace/raw/develop/docs/Samples/Console%20Framework%20Application/Example-01.zip
