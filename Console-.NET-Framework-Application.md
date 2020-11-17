@@ -78,7 +78,7 @@ Here is the entire application:
       }
     }
 
-After executing this the may see the following output to the console:
+Executing this application will output the following to the console:
 
     2020-11-17 12:12:45 INF   +----------------------------------------------------------------------------------+
     2020-11-17 12:12:45 INF   | ExecuteApplication                                                               |
