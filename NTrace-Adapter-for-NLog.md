@@ -8,6 +8,6 @@ By design it is recommended to use Dependency Injection, but you can manage this
 
 As it implements the ``ITracer`` interface it can be used as any other tracer.
 
-See a full explained example using this adapter in action here: [Console .NET Framework Application With NLog][example-02]
+See a full explained example using this adapter in action here: [Console .NET Framework Application Using NLog][example-02]
 
-[example-02]: https://github.com/roedicker/NTrace/wiki/Console-.NET-Framework-Application-With-NLog
+[example-02]: https://github.com/roedicker/NTrace/wiki/Console-.NET-Framework-Application-Using-NLog
