@@ -9,30 +9,32 @@ In addition this example used an IoC approach which is much more how a real proj
 
 First of all this example sets up a DI environment. For this, [Autofac](https://autofac.org) is used. Please note that all examples will use this container for consistency. You are free to use your own favorite, of course.
 
-    static private IContainer IocContainer;
+```C#
+static private IContainer IocContainer;
 
-    ...
+...
     
-    private static void SetupDependencies()
-    {
-      ContainerBuilder oBuilder = new ContainerBuilder();
+private static void SetupDependencies()
+{
+  ContainerBuilder oBuilder = new ContainerBuilder();
 
-      RegisterTypes(oBuilder);
+  RegisterTypes(oBuilder);
 
-      IocContainer = oBuilder.Build();
-    }
+  IocContainer = oBuilder.Build();
+}
 
-    private static void RegisterTypes(ContainerBuilder builder)
-    {
-      if (builder == null)
-      {
-        throw new ArgumentNullException(nameof(builder));
-      }
+private static void RegisterTypes(ContainerBuilder builder)
+{
+  if (builder == null)
+  {
+    throw new ArgumentNullException(nameof(builder));
+  }
 
-      builder.RegisterType<DefaultTraceManagementService>().As<ITraceManagementService>().SingleInstance();
-      builder.RegisterType<DefaultTraceService>().As<ITraceService>().SingleInstance();
-      builder.RegisterType<ApplicationDefaultService>().As<IApplicationService>().SingleInstance();
-    }
+  builder.RegisterType<DefaultTraceManagementService>().As<ITraceManagementService>().SingleInstance();
+  builder.RegisterType<DefaultTraceService>().As<ITraceService>().SingleInstance();
+  builder.RegisterType<ApplicationDefaultService>().As<IApplicationService>().SingleInstance();
+}
+```
 
 Here all the required types are registered for later use. The ``ApplicationService`` would not be needed but fits in the DI approach to avoid dependencies within the application itself.
 
@@ -40,16 +42,18 @@ Here all the required types are registered for later use. The ``ApplicationServi
 
 After defining the dependencies the trace-setup can be defined. Here the ``NLog`` comes into play. Thus the NTrace-Adapter for NLog is added as a tracer. You are free to add additional if you need.
 
-    private static void SetupTraceManagement()
-    {
-      ITraceManagementService oManagementService = IocContainer.Resolve<ITraceManagementService>();
+```C#
+private static void SetupTraceManagement()
+{
+  ITraceManagementService oManagementService = IocContainer.Resolve<ITraceManagementService>();
 
-      // add NLog tracer - configuration is done in app.config
-      oManagementService.AddTracer(new NLogAdapter(LogManager.GetCurrentClassLogger()));
+  // add NLog tracer - configuration is done in app.config
+  oManagementService.AddTracer(new NLogAdapter(LogManager.GetCurrentClassLogger()));
 
-      // allow all types of messages to be written
-      oManagementService.Categories = TraceCategories.All;
-    }
+  // allow all types of messages to be written
+  oManagementService.Categories = TraceCategories.All;
+}
+```
 
 The NLog-Logger is implementing the interface ``ILogger`` which is used for the ``NLogAdapter``. You can choose to configure ``NLog`` programmatically or - like in this case - use the application's configuration file. Please refer the ``NLog`` documentation of how to setup the configuration properly.
 
@@ -63,25 +67,27 @@ Each method writes some trace-messages and/or throws an example exception to dem
 
 Here is an example of the ``ExecuteApplication`` implementation:
 
-    public void ExecuteApplication()
-    {
-      this.TraceService.BeginMethod();
+```C#
+public void ExecuteApplication()
+{
+  this.TraceService.BeginMethod();
 
-      try
-      {
-        this.TraceService.Info("This is an info message", TraceCategories.Method);
-        this.TraceService.Warn("This is a warning message");
-        this.TraceService.Error("This is an error message");
-        this.TraceService.Info("This is a debug message");
+  try
+  {
+    this.TraceService.Info("This is an info message", TraceCategories.Method);
+    this.TraceService.Warn("This is a warning message");
+    this.TraceService.Error("This is an error message");
+    this.TraceService.Info("This is a debug message");
 
-        // raise exception to be catched in the main program
-        throw new Exception("This is an example exception");
-      }
-      finally
-      {
-        this.TraceService.EndMethod();
-      }
-    }
+    // raise exception to be catched in the main program
+    throw new Exception("This is an example exception");
+  }
+  finally
+  {
+    this.TraceService.EndMethod();
+  }
+}
+```
 
 When executing the application you see the following output:
 
